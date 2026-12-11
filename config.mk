@@ -23,6 +23,14 @@ endif
 
 ## % Library paths
 ## %==============
+# ORNL machines (WSL and the cloud Ubuntu hosts) link the system LAPACK and
+# BLAS. The OpenBLAS development library that the defaults below need is
+# not installed on all of them.
+ifeq ($(HOST_NAME),ORNL)
+LAPACKPATH ?= -llapack
+BLASPATH ?= -lblas
+endif
+
 ## LAPACKPATH 			: LAPACK library path (user defined)
 LAPACKPATH ?= -lopenblas
 

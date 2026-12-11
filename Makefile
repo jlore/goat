@@ -5,8 +5,12 @@
 
 # Preamble
 #=========
-# Set the executable name
+# Set the executable name. A bare "make" builds the default target, goat.
+ifeq ($(strip $(MAKECMDGOALS)),)
+EXEC_NAME = goat.exe
+else
 EXEC_NAME = $(MAKECMDGOALS).exe
+endif
 
 # Check if we are debugging
 $(info % ===========================)
