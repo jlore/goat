@@ -1,3 +1,5 @@
 setenv OMP_NUM_THREADS 4
+setenv MKL_NUM_THREADS 1
+setenv OPENBLAS_NUM_THREADS 1
 setenv OMP_DISPLAY_ENV false
 setenv GOAT_DISABLE_SOLPS true
